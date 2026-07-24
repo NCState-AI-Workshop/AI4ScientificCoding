@@ -110,6 +110,7 @@ base_url = "${MARIMO_BASE_URL}"
 [ai.models]
 autocomplete_model = "jetstream/gpt-oss-120b"
 chat_model = "jetstream/gpt-oss-120b"
+edit_model = "jetstream/gpt-oss-120b"
 custom_models = ["jetstream/gpt-oss-120b", "jetstream/Llama-4-Scout"]
 displayed_models = ["jetstream/gpt-oss-120b", "jetstream/Llama-4-Scout"]
 [completion]
