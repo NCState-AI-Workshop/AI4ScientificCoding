@@ -54,6 +54,13 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Run unit tests
+        if: matrix.image.name == 'ai4scientificcoding-llm-gateway'
+        run: |
+          python3 -m pip install -e ./llm-proxy
+          python3 -m unittest discover -s llm-proxy/tests -v
+          python3 -m unittest discover -s jupyterhub/tests -v
+
       - name: Log in to GitHub Container Registry
         if: github.event_name != 'pull_request'
         uses: docker/login-action@v3
