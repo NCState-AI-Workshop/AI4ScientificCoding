@@ -59,4 +59,5 @@ CMD ["bash", "-lc", "/usr/local/bin/start-code-server.sh && exec start-notebook.
 USER root
 COPY cline-persona/ /tmp/cline-persona/
 RUN pip install /tmp/cline-persona && pip cache purge && rm -rf /tmp/cline-persona
+COPY jupyterhub/OPEN_WEBUI_CHAT.md /home/jovyan/OPEN_WEBUI_CHAT.md
 USER ${NB_UID}
