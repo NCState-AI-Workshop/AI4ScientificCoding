@@ -17,5 +17,13 @@ c.ServerProxy.servers = {
             "enabled": True,
             "title": "VS Code + Cline",
         },
-    }
+    },
+    "open-webui": {
+        "command": ["python3", "/usr/local/bin/open-webui-redirect.py", "{port}"],
+        "launcher_entry": {
+            "enabled": True,
+            "title": "Open WebUI Chat",
+        },
+        "new_browser_tab": True,
+    },
 }

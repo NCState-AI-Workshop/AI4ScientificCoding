@@ -41,6 +41,8 @@ RUN sed -i \
 # runtime.
 RUN mkdir -p /etc/jupyter
 COPY jupyterhub/jupyter_server_config.py /etc/jupyter/jupyter_server_config.py
+COPY jupyterhub/open-webui-redirect.py /usr/local/bin/open-webui-redirect.py
+RUN chmod +x /usr/local/bin/open-webui-redirect.py
 
 # The startup script writes per-user Cline settings from environment variables
 # before the Jupyter single-user server launches.
@@ -59,5 +61,4 @@ CMD ["bash", "-lc", "/usr/local/bin/start-code-server.sh && exec start-notebook.
 USER root
 COPY cline-persona/ /tmp/cline-persona/
 RUN pip install /tmp/cline-persona && pip cache purge && rm -rf /tmp/cline-persona
-COPY jupyterhub/OPEN_WEBUI_CHAT.md /home/jovyan/OPEN_WEBUI_CHAT.md
 USER ${NB_UID}
